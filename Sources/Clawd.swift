@@ -1,11 +1,11 @@
 import AppKit
 
-// MARK: - Clawd: avisa quando uma sessão do Claude Code está esperando o Jonathan
+// MARK: - Clawd: avisa quando uma sessão do Claude Code está te esperando
 //
-// Quem grava: ~/.claude/hooks/claude-espera.sh (hooks do Claude Code em ~/.claude/settings.json)
+// Quem grava: extras/claude-espera.sh, copiado para ~/.claude/hooks (hooks do Claude Code em ~/.claude/settings.json)
 // cria ~/.claude/state/esperando/<session_id>.json quando a sessão termina o turno, pede
 // permissão ou faz pergunta, e apaga quando ela volta a trabalhar.
-// Quem mostra: este arquivo. Some sozinho quando o Jonathan abre a sessão no app Claude
+// Quem mostra: este arquivo. Some sozinho quando você abre a sessão no app Claude
 // (lastFocusedAt do metadado do app passa a hora da espera) ou quando está olhando para ela.
 
 struct ClaudeWait: Equatable {
