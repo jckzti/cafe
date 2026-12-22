@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>Café</string>
+    <key>CFBundleDisplayName</key>
+    <string>Café</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.jonathan.cafe</string>
+    <key>CFBundleExecutable</key>
+    <string>Cafe</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <!-- Faz a busca mostrar os apps com nome em português ("Ajustes do Sistema") -->
+    <key>CFBundleDevelopmentRegion</key>
+    <string>pt-BR</string>
+    <key>CFBundleAllowMixedLocalizations</key>
+    <true/>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <!-- Só ícone na barra de menus, sem Dock -->
+    <key>LSUIElement</key>
+    <true/>
+</dict>
+</plist>
