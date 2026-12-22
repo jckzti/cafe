@@ -16,7 +16,7 @@ Nativo (AppKit + SwiftUI), sem dependências, sem telemetria e sem acesso à int
 | **Não suspender ao fechar a tampa** | | Mantém o Mac acordado sem monitor externo. Volta ao normal ao sair do app |
 | **Consumo** | | CPU, memória e energia somados por app. Só mede quando você abre |
 | **Monitor** | | Troca resolução e taxa de monitores externos |
-| **Clawd** | | Bonequinho que avisa quando uma sessão do Claude Code está te esperando (opcional) |
+| **Clawd** | | Bonequinho que avisa quando uma sessão do Claude Code está te esperando (opcional). Clique abre o Claude, arrastar só muda de lugar |
 
 ## Instalar
 
@@ -63,6 +63,10 @@ Sem esta configuração ele simplesmente não aparece. Precisa do `jq` (`brew in
      }
    }
    ```
+
+Ele reage ao motivo da espera: comemora quando terminou, acena quando pede permissão, inclina a cabeça quando tem pergunta e passa mal quando deu erro. Depois de 10 minutos, dorme, mas o aviso continua na tela. Para ver cada um, use **Testar o Clawd** no menu.
+
+Está na frente de alguma coisa? Arraste o Clawd ou o balão. O aviso não some, e ele lembra do lugar. **Devolver o Clawd ao canto** desfaz.
 
 ## Desinstalar
 

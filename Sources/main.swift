@@ -56,9 +56,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(.separator())
         clawdItem.target = self
         menu.addItem(clawdItem)
-        let clawdTestItem = NSMenuItem(title: "Testar o Clawd", action: #selector(previewClawd), keyEquivalent: "")
-        clawdTestItem.target = self
+        let clawdTestItem = NSMenuItem(title: "Testar o Clawd", action: nil, keyEquivalent: "")
+        let clawdTestMenu = NSMenu()
+        for (index, preview) in ClawdOverlay.previews.enumerated() {
+            let item = NSMenuItem(title: preview.title, action: #selector(previewClawd), keyEquivalent: "")
+            item.target = self
+            item.tag = index
+            clawdTestMenu.addItem(item)
+        }
+        clawdTestItem.submenu = clawdTestMenu
         menu.addItem(clawdTestItem)
+        let clawdResetItem = NSMenuItem(title: "Devolver o Clawd ao canto", action: #selector(resetClawd), keyEquivalent: "")
+        clawdResetItem.target = self
+        clawdResetItem.toolTip = "Arraste o Clawd ou o balão para mudar de lugar"
+        menu.addItem(clawdResetItem)
 
         menu.addItem(.separator())
         loginItem.target = self
@@ -99,8 +110,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         refresh()
     }
 
-    @objc private func previewClawd() {
-        clawd.preview()
+    @objc private func previewClawd(_ sender: NSMenuItem) {
+        clawd.preview(sender.tag)
+    }
+
+    @objc private func resetClawd() {
+        clawd.resetPosition()
     }
 
     /// O que o Café oferece na busca (⌥ Espaço), além de apps e projetos.
